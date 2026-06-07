@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isuru & Lakshani's Royal Fusion Wedding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --royal-blue: #0A2E5C;
+            --soft-blue: #F4F7FC;
+            --gold: #D4AF37;
+            --gold-light: #F9F5E8;
+            --white: #ffffff;
+            --text-dark: #1C2D42;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Gold Dust Shimmer Canvas Background */
+        #sparkle-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Modern Audio Control Widget */
+        .music-box {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: linear-gradient(135deg, var(--royal-blue) 0%, #16427B 100%);
+            border: 2px solid var(--gold);
+            padding: 10px;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(10, 46, 92, 0.25);
+            z-index: 9999;
+            transition: transform 0.3s ease;
+        }
+        .music-box:hover { transform: scale(1.08); }
+
+        .spinning { animation: spin 10s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .music-icon { color: white; font-size: 1.3rem; }
+
+        /* Smooth Story Section Layout */
+        .section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* PAGE 1: HIGH-END ROYAL COVER */
+        #page1 {
+            background: radial-gradient(circle at center, #ffffff 0%, #f7fafd 100%);
+        }
+
+        .names-wrapper {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(10, 46, 92, 0.15);
+            padding: 55px 35px;
+            border-radius: 40px 0px; /* Modern Geometric Sharp Cut */
+            box-shadow: 0 35px 70px rgba(10, 46, 92, 0.07);
+            max-width: 460px;
+            width: 100%;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            outline: 1px solid var(--gold);
+            outline-offset: -12px;
+        }
+
+        .names-wrapper::before { content: "⚜"; position: absolute; top: 18px; left: 22px; color: var(--gold); font-size: 1.3rem; }
+        .names-wrapper::after { content: "⚜"; position: absolute; bottom: 18px; right: 22px; color: var(--gold); font-size: 1.3rem; }
+
+        .main-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 5rem;
+            color: var(--royal-blue);
+            margin: 15px 0;
+            line-height: 0.95;
+            font-weight: 500;
+        }
+
+        .ayubowan-text {
+            font-size: 1.25rem;
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 7px;
+        }
+
+        .parents-section {
+            margin-top: 30px;
+            border-top: 1px dashed rgba(10, 46, 92, 0.15);
+            padding-top: 25px;
+            font-size: 0.88rem;
+            line-height: 1.75;
+        }
+
+        .parents-title {
+            color: #7A8B9E;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .welcome-text {
+            color: var(--royal-blue);
+            letter-spacing: 6px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* Modern Asymmetric Frame for Main Kandyan 3D Photo */
+        .couple-main-frame {
+            width: 240px;
+            height: 310px;
+            border-radius: 30px 30px 100px 30px; /* Highly Unique Shape */
+            border: 4px solid var(--white);
+            outline: 2px solid var(--royal-blue);
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(10, 46, 92, 0.18);
+            margin: 15px auto;
+            transition: transform 0.4s ease;
+        }
+        .couple-main-frame:hover { transform: scale(1.03); }
+        .couple-main-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        .scroll-hint {
+            color: var(--royal-blue);
+            font-size: 0.8rem;
+            margin-top: 35px;
+            animation: bounce 2.5s infinite;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } 60% { transform: translateY(-4px); } }
+
+        /* PAGE 2: ASYMMETRIC CHRONICLE GALLERY */
+        #page2 { background: var(--soft-blue); }
+        .gallery-title { color: var(--royal-blue); font-size: 1.45rem; margin-bottom: 45px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; text-align: center; position: relative;}
+        .gallery-title::after { content: ''; display: block; width: 40px; height: 2px; background: var(--gold); margin: 10px auto 0 auto; }
+        
+        .gallery-stack {
+            max-width: 460px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* Traditional Procession Banner Accent */
+        .perahera-accent {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+        }
+
+        .luxury-card {
+            background: var(--white);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(10, 46, 92, 0.05);
+            border: 1px solid rgba(10, 46, 92, 0.03);
+        }
+        .luxury-card img { width: 100%; height: auto; display: block; }
+        .card-details {
+            padding: 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--royal-blue);
+            background: linear-gradient(to bottom, #ffffff, #fdfeff);
+        }
+
+        /* PAGE 3: MINIMALIST TIMELINE COUNTDOWN */
+        #page3 { background: var(--white); }
+        #countdown { display: flex; justify-content: center; gap: 16px; margin-bottom: 45px; }
+        .count-node {
+            background: var(--gold-light);
+            border: 1px solid rgba(214, 175, 55, 0.4);
+            color: var(--royal-blue);
+            padding: 18px;
+            border-radius: 24px;
+            min-width: 85px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(214, 175, 55, 0.1);
+        }
+        .count-digits { font-size: 2rem; font-weight: 700; display: block; color: var(--royal-blue); }
+        .count-meta { font-size: 0.6rem; text-transform: uppercase; font-weight: 700; letter-spacing: 1.5px; margin-top: 4px; color: #7A8B9E; }
+
+        .wedding-details-box {
+            background: var(--soft-blue);
+            padding: 45px 35px;
+            max-width: 460px;
+            width: 100%;
+            border-radius: 40px 0px 40px 0px;
+            border-left: 4px solid var(--royal-blue);
+            line-height: 2.5;
+            font-size: 0.95rem;
+            margin-bottom: 35px;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 15px 40px rgba(10, 46, 92, 0.03);
+        }
+
+        .map-trigger-btn {
+            display: inline-block;
+            max-width: 460px;
+            width: 100%;
+            background: linear-gradient(135deg, var(--royal-blue) 0%, #134077 100%);
+            color: white;
+            padding: 18px;
+            text-decoration: none;
+            border-radius: 24px;
+            font-weight: 600;
+            box-shadow: 0 12px 35px rgba(10, 46, 92, 0.2);
+            text-align: center;
+            transition: 0.3s;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border: 1px solid var(--gold);
+        }
+        .map-trigger-btn:hover { background: #061F42; transform: translateY(-2px); }
+
+        /* PAGE 4: GEOMETRIC RSVP SUITE */
+        #page4 { background: #FAFBFD; }
+        .rsvp-container {
+            background: var(--white);
+            padding: 45px 35px;
+            border-radius: 40px;
+            box-shadow: 0 30px 70px rgba(10, 46, 92, 0.06);
+            max-width: 460px;
+            width: 100%;
+            border-bottom: 4px solid var(--gold);
+        }
+        .rsvp-container h3 { text-align: center; color: var(--royal-blue); margin-top: 0; font-size: 1.4rem; letter-spacing: 1px; font-weight: 700; margin-bottom: 8px;}
+        
+        input[type="text"], select {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            background-color: #F8FAFC;
+            transition: all 0.3s ease;
+        }
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--royal-blue);
+            background-color: var(--white);
+        }
+        .whatsapp-submit-btn {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.25);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .whatsapp-submit-btn:hover { background: #128C7E; }
+
+    </style>
+</head>
+<body>
+
+<canvas id="sparkle-canvas"></canvas>
+
+<div class="music-box spinning" id="musicContainer" onclick="toggleAudio()">
+    <span class="music-icon" id="musicBtn">🎵</span>
+</div>
+<audio id="weddingBgm" loop autoplay>
+    <source src="Magic-Valentines-chosic.com_.mp3" type="audio/mpeg">
+</audio>
+
+<div class="section" id="page1">
+    <div class="names-wrapper">
+        <div class="ayubowan-text">ආයුබෝවන්</div>
+        <p class="welcome-text" style="margin-top: 10px;">The Wedding Invitation of</p>
+        <h1 class="main-title">Isuru<br>&<br>Lakshani</h1>
+        
+        <div class="parents-section">
+            <div class="parents-title">Parents of Groom</div>
+            <p style="margin: 0 0 15px 0; font-weight: 600; color: var(--royal-blue);">Mr. & Mrs. Groom's Parents Name</p>
+            
+            <div class="parents-title">Parents of Bride</div>
+            <p style="margin: 0; font-weight: 600; color: var(--royal-blue);">Mr. & Mrs. Bride's Parents Name</p>
+        </div>
+    </div>
+    
+    <div class="couple-main-frame">
+        <img src="wedding-photo.jpeg" alt="Isuru & Lakshani Royal Kandyan">
+    </div>
+    
+    <p style="color: var(--royal-blue); font-size: 1rem; letter-spacing: 6px; font-weight: 700; margin-top: 20px;">20 . 01 . 2027</p>
+    <a href="#page2" class="scroll-hint">✨ Enter Our Story ▼</a>
+</div>
+
+<div class="section" id="page2">
+    <h2 class="gallery-title">Our Wedding Chapters</h2>
+    <div class="gallery-stack">
+        
+              <div class="luxury-card">
+            <img src="image 2.jpeg" alt="Poruwa Ring Ceremony">
+            <div class="card-details">Two Rings, One Eternal Promise on the Poruwa</div>
+        </div>
+
+        <div class="luxury-card">
+            <img src="image 3.jpeg" alt="Traditional Kandyan Jewelry">
+            <div class="card-details">Embracing the Heritage & Elegance of Royalty</div>
+        </div>
+
+        <div class="luxury-card">
+            <img src="image 4.jpeg" alt="Cute Blue Wedding Cartoon">
+            <div class="card-details">Blessed with Love, Bound by Destiny Forever</div>
+        </div>
+
+    </div>
+    <a href="#page3" class="scroll-hint" style="color: var(--royal-blue); margin-top: 45px;">📅 Auspicious Timing ▼</a>
+</div>
+
+<div class="section" id="page3">
+    <h2 class="gallery-title" style="margin-bottom: 45px;">The Auspicious Countdown</h2>
+    
+    <div id="countdown">
+        <div class="count-node"><span class="count-digits" id="days">00</span><span class="count-meta">Days</span></div>
+        <div class="count-node"><span class="count-digits" id="hours">00</span><span class="count-meta">Hours</span></div>
+        <div class="count-node"><span class="count-digits" id="mins">00</span><span class="count-meta">Mins</span></div>
+    </div>
+
+    <div class="wedding-details-box">
+        🔱 <strong>Auspicious Date:</strong> 20th January 2027<br>
+        🏰 <strong>Royal Venue:</strong> Wasala Banquet and Nature Resort<br>
+        ⏰ <strong>Nekath Time:</strong> 9.30 a.m to 3.30 p.m
+    </div>
+
+    <a href="https://maps.app.goo.gl/QtFdRxaEkUW8RxNR7?g_st=ic" class="map-trigger-btn" target="_blank">
+        📍 View Venue On Google Maps
+    </a>
+
+    <a href="#page4" class="scroll-hint" style="color: var(--royal-blue); margin-top: 45px;">✉️ Confirm Attendance ▼</a>
+</div>
+
+<div class="section" id="page4">
+    <div class="rsvp-container">
+        <h3>Will You Bless Our Day?</h3>
+        <p style="text-align: center; font-size: 0.82rem; color: #7A8B9E; margin-bottom: 30px;">Kindly respond to let us manage our hospitality arrangement.</p>
+        
+        <label for="guestName" style="font-weight: 700; font-size: 0.78rem; color: var(--royal-blue); text-transform: uppercase; letter-spacing: 1px;">Your Respected Name</label>
+        <input type="text" id="guestName" placeholder="Type your full name here..." required>
+        
+        <label for="attendance" style="font-weight: 700; font-size: 0.78rem; color: var(--royal-blue); text-transform: uppercase; letter-spacing: 1px;">Are You Attending?</label>
+        <select id="attendance">
+            <option value="Yes, I will be delighted to attend and bless you!">Yes, Absolutely!</option>
+            <option value="Sorry, I will not be able to attend but send my blessings.">Regretfully, No.</option>
+        </select>
+
+        <button class="whatsapp-submit-btn" onclick="executeRSVP()">Confirm Attendance via WhatsApp</button>
+    </div>
+    <p style="font-size: 0.65rem; color: #A0AEC0; margin-top: 55px; letter-spacing: 2px;">© 2027 ISURU & LAKSHANI WEDDING</p>
+</div>
+
+<script>
+    // 1. Core Auspicious Countdown Clock
+    const targetWedding = new Date("Jan 20, 2027 00:00:00").getTime();
+    setInterval(function() {
+        const currentTime = new Date().getTime();
+        const difference = targetWedding - currentTime;
+        document.getElementById("days").innerHTML = Math.floor(difference / (1000 * 60 * 60 * 24));
+        document.getElementById("hours").innerHTML = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById("mins").innerHTML = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+    }, 1000);
+
+    // 2. Premium Audio Interface Controls
+    const bgAudioTrack = document.getElementById("weddingBgm");
+    const controlBox = document.getElementById("musicContainer");
+    function toggleAudio() {
+        if (bgAudioTrack.paused) {
+            bgAudioTrack.play();
+            document.getElementById("musicBtn").innerHTML = "🎵";
+            controlBox.classList.add("spinning");
+        } else {
+            bgAudioTrack.pause();
+            document.getElementById("musicBtn").innerHTML = "🔇";
+            controlBox.classList.remove("spinning");
+        }
+    }
+
+    // 3. Premium Ambient Royal Gold Dust System (Slow Motion)
+    const canvas = document.getElementById('sparkle-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const sparkleArray = [];
+    class GoldenSpark {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height - canvas.height;
+            this.r = Math.random() * 1.8 + 1;
+            this.v = Math.random() * 0.4 + 0.15; // Extra slow motion
+            this.color = 'rgba(214, 175, 55, ' + (Math.random() * 0.35 + 0.1) + ')';
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.fillStyle = this.color;
+            ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2, true);
+            ctx.fill();
+        }
+        update() {
+            this.y += this.v;
+            this.x += Math.sin(this.y / 70) * 0.12;
+            if (this.y > canvas.height) {
+                this.y = -10;
+                this.x = Math.random() * canvas.width;
+            }
+        }
+    }
+
+    for (let i = 0; i < 28; i++) sparkleArray.push(new GoldenSpark());
+    function renderPipeline() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sparkleArray.forEach(sparkle => { sparkle.draw(); sparkle.update(); });
+        requestAnimationFrame(renderPipeline);
+    }
+    renderPipeline();
+
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    // 4. WhatsApp Gateway RSVP Router
+    function executeRSVP() {
+        const visitorName = document.getElementById('guestName').value.trim();
+        const confirmationStatus = document.getElementById('attendance').value;
+        const phoneEndpoint = "94765287396,94776096788"; // 👈 මෙතනට ඔයාගේ WHATSAPP නම්බර් එක දාන්න
+
+        if (visitorName === "") {
+            alert("Please enter your name!");
+            return;
+        }
+
+        const formattedText = `Wedding RSVP Confirmation:\nGuest Name: ${visitorName}\nStatus: ${confirmationStatus}`;
+        const finalUrl = `https://wa.me/${phoneEndpoint}?text=${encodeURIComponent(formattedText)}`;
+        window.open(finalUrl, '_blank');
+    }
+</script>
+
+</body>
+</html>
